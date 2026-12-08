@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Réservez votre visite touristique en Côte d'Ivoire.">
+    <title>Réservation | OnBouge225</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+
+            <a href="acceuil.html" class="logo">
+                OnBouge<span>225</span>
+            </a>
+
+            <nav class="navigation">
+                <ul class="nav-links">
+                    <li><a href="acceuil.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="contacts.html">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-banner">
+            <div class="container">
+                <h1>Réservez votre visite</h1>
+                <p>Préparez votre prochaine aventure.</p>
+            </div>
+        </section>
+
+        <section class="reservation-section">
+            <div class="container">
+
+                <form id="reservation-form">
+
+                    <h2>Vos informations</h2>
+
+                    <div class="form-group">
+                        <label for="fullname">Nom complet</label>
+                        <input type="text" id="fullname"
+                               name="fullname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email"
+                               name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone"
+                               name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+
+                        <select id="destination" name="destination" required>
+                            <option value="">Choisir une destination</option>
+                            <option value="assinie">Assinie</option>
+                            <option value="grand-bassam">Grand-Bassam</option>
+                            <option value="man">Man</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visit-date">Date de visite</label>
+
+                        <input type="date" id="visit-date"
+                               name="visit-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitors">Nombre de visiteurs</label>
+
+                        <input type="number" id="visitors"
+                               name="visitors" min="1" value="1" required>
+                    </div>
+
+                    <h2>Mode de paiement</h2>
+
+                    <div class="payment-options">
+
+                        <label>
+                            <input type="radio"
+                                   name="payment"
+                                   value="mobile-money"
+                                   required>
+                            Mobile Money
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="payment"
+                                   value="card">
+                            Carte bancaire
+                        </label>
+
+                    </div>
+
+                    <p>
+                        Le paiement sécurisé sera intégré
+                        avec un prestataire compatible.
+                    </p>
+
+                    <button type="submit" class="btn-primary">
+                        Continuer vers le paiement
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 OnBouge225 - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="reservation.js"></script>
+
+</body>
+</html>

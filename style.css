@@ -1,0 +1,822 @@
+
+/* =========================================
+   1. VARIABLES ET CONFIGURATION GENERALE
+========================================= */
+
+:root {
+    --primary: #174C38;
+    --primary-dark: #103629;
+    --secondary: #F28C28;
+    --secondary-light: #FFB45C;
+
+    --background: #F8F9F6;
+    --white: #FFFFFF;
+    --dark: #17231E;
+    --gray: #737B76;
+    --light-gray: #E8ECE8;
+
+    --radius: 16px;
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   2. RESET CSS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =========================================
+   3. CLASSES GENERALES
+========================================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-subtitle {
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--primary-dark);
+}
+
+.section-heading > p:last-child {
+    color: var(--gray);
+}
+
+/* =========================================
+   4. BOUTONS
+========================================= */
+
+.btn-primary,
+.btn-secondary,
+.btn-reservation {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--secondary);
+    color: var(--white);
+    border: 2px solid var(--secondary);
+}
+
+.btn-primary:hover {
+    background: #DB7517;
+    border-color: #DB7517;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.btn-reservation {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-reservation:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. HEADER ET NAVIGATION
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.header .container {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.navigation .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+/* =========================================
+   6. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    min-height: 680px;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--primary-dark);
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 30, 22, 0.88),
+        rgba(8, 30, 22, 0.5),
+        rgba(8, 30, 22, 0.15)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--white);
+    animation: fadeUp 1s ease;
+}
+
+.hero-subtitle {
+    color: var(--secondary-light);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    max-width: 800px;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: var(--secondary-light);
+}
+
+.hero-description {
+    max-width: 600px;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* =========================================
+   7. DESTINATIONS
+========================================= */
+
+.destinations-section {
+    padding: 100px 0;
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.destination-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.13);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.06);
+}
+
+.destination-info {
+    padding: 25px;
+}
+
+.destination-info span {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.destination-info h3 {
+    font-size: 24px;
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+.destination-info p {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.destination-info a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.destination-info a:hover {
+    color: var(--secondary);
+}
+
+.section-action {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.section-action a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* =========================================
+   8. EXPERIENCES
+========================================= */
+
+.experiences-section {
+    background: #EEF3EF;
+    padding: 100px 0;
+}
+
+.experiences-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.experience-card {
+    background: var(--white);
+    padding: 35px 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.experience-card:hover {
+    transform: translateY(-8px);
+}
+
+.experience-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.experience-card p {
+    color: var(--gray);
+}
+
+.experience-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   9. CALL TO ACTION
+========================================= */
+
+.cta-section {
+    padding: 90px 20px;
+    text-align: center;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.cta-section h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.85);
+}
+.cta-background {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+        url("images/pont.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 80px 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+
+.cta-background h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.cta-background p {
+    color: white;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   10. PAGE BANNER
+========================================= */
+
+.page-banner {
+    padding: 85px 0;
+    background: linear-gradient(
+        120deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    color: var(--white);
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.page-banner p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================
+   11. RECHERCHE ET FILTRES
+========================================= */
+
+.search-area,
+.filter-area {
+    margin-bottom: 25px;
+}
+
+.search-area label,
+.filter-area label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.search-area input,
+.filter-area select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    background: var(--white);
+    outline: none;
+}
+
+.search-area input:focus,
+.filter-area select:focus {
+    border-color: var(--primary);
+}
+
+/* =========================================
+   12. DETAILS DESTINATION
+========================================= */
+
+.destination-details {
+    padding: 80px 0;
+}
+
+.destination-details .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.destination-details img {
+    width: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.destination-description h2,
+.destination-description h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.destination-description p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+.destination-description .btn-primary {
+    margin-top: 15px;
+}
+
+/* =========================================
+   13. FORMULAIRES
+========================================= */
+
+.reservation-section,
+.contact-section {
+    padding: 80px 0;
+}
+
+.reservation-section form,
+.contact-section form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.reservation-section h2 {
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--light-gray);
+    border-radius: 9px;
+    outline: none;
+    background: var(--background);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 76, 56, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.payment-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reservation-section form > p {
+    color: var(--gray);
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.reservation-section button,
+.contact-section button {
+    border: none;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.footer {
+    background: #102D23;
+    color: var(--white);
+    padding: 70px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand .logo {
+    color: var(--white);
+}
+
+.footer-brand p {
+    color: #B9C9C0;
+    margin-top: 15px;
+}
+
+.footer-links h3 {
+    color: var(--secondary-light);
+    margin-bottom: 18px;
+}
+
+.footer-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: #B9C9C0;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+    text-align: center;
+    color: #B9C9C0;
+    font-size: 13px;
+}
+
+/* =========================================
+   15. ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   16. RESPONSIVE DESIGN - TABLETTES
+========================================= */
+
+@media (max-width: 992px) {
+
+    .header .container {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .navigation .nav-links {
+        gap: 18px;
+    }
+
+    .destinations-grid,
+    .experiences-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destination-details .container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   17. RESPONSIVE DESIGN - MOBILES
+========================================= */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navigation {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .navigation .nav-links {
+        justify-content: center;
+        gap: 18px;
+        white-space: nowrap;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .btn-reservation {
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 600px;
+        height: auto;
+    }
+
+    .hero-content {
+        padding: 100px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .destinations-section,
+    .experiences-section {
+        padding: 65px 0;
+    }
+
+    .destinations-grid,
+    .experiences-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-card img {
+        height: 230px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .reservation-section form,
+    .contact-section form {
+        padding: 25px 18px;
+    }
+
+    .payment-options {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   18. ACCESSIBILITE
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
